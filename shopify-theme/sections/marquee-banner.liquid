@@ -1,0 +1,45 @@
+{%- comment -%}
+  Marquee Banner Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="marquee" data-section-id="{{ section.id }}" data-section-type="marquee-banner">
+  <div class="marquee__track">
+    <div class="marquee__content">
+      {%- assign items = section.settings.items | split: '•' -%}
+      {%- for item in items -%}
+        <div class="marquee__item">
+          <span>{{ item | strip }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="marquee__content" aria-hidden="true">
+      {%- for item in items -%}
+        <div class="marquee__item">
+          <span>{{ item | strip }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee Banner",
+  "tag": "section",
+  "class": "section-marquee",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "items",
+      "label": "Текст (разделитель •)",
+      "default": "Shopify Expert• Превращаем исключительные идеи в исключительный опыт• 6500+ магазинов• Конверсия +180%• $3B+ оборота• 98% довольных клиентов•"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee Banner"
+    }
+  ]
+}
+{% endschema %}

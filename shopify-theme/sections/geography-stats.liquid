@@ -1,0 +1,120 @@
+{%- comment -%}
+  Geography Stats Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="geography-stats-section" data-section-id="{{ section.id }}" data-section-type="geography-stats">
+  <div class="container">
+    <div class="countries-stats" data-aos="fade-up">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'country' -%}
+          <div class="country-stat" {{ block.shopify_attributes }}>
+            <img 
+              src="https://flagcdn.com/w40/{{ block.settings.country_code | downcase }}.png" 
+              alt="{{ block.settings.country_name }}"
+              class="country-stat__flag"
+              width="32"
+              height="24"
+              loading="lazy"
+            >
+            <span class="country-stat__name">{{ block.settings.country_name }}</span>
+            <span class="country-stat__count">{{ block.settings.count }}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        <div class="country-stat">
+          <img src="https://flagcdn.com/w40/ru.png" alt="Россия" class="country-stat__flag" width="32" height="24">
+          <span class="country-stat__name">Россия</span>
+          <span class="country-stat__count">3200+</span>
+        </div>
+        <div class="country-stat">
+          <img src="https://flagcdn.com/w40/ua.png" alt="Украина" class="country-stat__flag" width="32" height="24">
+          <span class="country-stat__name">Украина</span>
+          <span class="country-stat__count">1500+</span>
+        </div>
+        <div class="country-stat">
+          <img src="https://flagcdn.com/w40/kz.png" alt="Казахстан" class="country-stat__flag" width="32" height="24">
+          <span class="country-stat__name">Казахстан</span>
+          <span class="country-stat__count">800+</span>
+        </div>
+        <div class="country-stat">
+          <img src="https://flagcdn.com/w40/by.png" alt="Беларусь" class="country-stat__flag" width="32" height="24">
+          <span class="country-stat__name">Беларусь</span>
+          <span class="country-stat__count">450+</span>
+        </div>
+        <div class="country-stat">
+          <img src="https://flagcdn.com/w40/uz.png" alt="Узбекистан" class="country-stat__flag" width="32" height="24">
+          <span class="country-stat__name">Узбекистан</span>
+          <span class="country-stat__count">250+</span>
+        </div>
+        <div class="country-stat">
+          <img src="https://flagcdn.com/w40/az.png" alt="Азербайджан" class="country-stat__flag" width="32" height="24">
+          <span class="country-stat__name">Азербайджан</span>
+          <span class="country-stat__count">180+</span>
+        </div>
+        <div class="country-stat">
+          <img src="https://flagcdn.com/w40/ge.png" alt="Грузия" class="country-stat__flag" width="32" height="24">
+          <span class="country-stat__name">Грузия</span>
+          <span class="country-stat__count">80+</span>
+        </div>
+        <div class="country-stat">
+          <img src="https://flagcdn.com/w40/am.png" alt="Армения" class="country-stat__flag" width="32" height="24">
+          <span class="country-stat__name">Армения</span>
+          <span class="country-stat__count">40+</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Geography Stats",
+  "tag": "section",
+  "class": "section-geography-stats",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "country",
+      "name": "Страна",
+      "settings": [
+        {
+          "type": "text",
+          "id": "country_code",
+          "label": "Код страны (ISO)",
+          "default": "ru"
+        },
+        {
+          "type": "text",
+          "id": "country_name",
+          "label": "Название страны",
+          "default": "Россия"
+        },
+        {
+          "type": "text",
+          "id": "count",
+          "label": "Количество",
+          "default": "3200+"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Geography Stats",
+      "blocks": [
+        { "type": "country", "settings": { "country_code": "ru", "country_name": "Россия", "count": "3200+" } },
+        { "type": "country", "settings": { "country_code": "ua", "country_name": "Украина", "count": "1500+" } },
+        { "type": "country", "settings": { "country_code": "kz", "country_name": "Казахстан", "count": "800+" } },
+        { "type": "country", "settings": { "country_code": "by", "country_name": "Беларусь", "count": "450+" } },
+        { "type": "country", "settings": { "country_code": "uz", "country_name": "Узбекистан", "count": "250+" } },
+        { "type": "country", "settings": { "country_code": "az", "country_name": "Азербайджан", "count": "180+" } },
+        { "type": "country", "settings": { "country_code": "ge", "country_name": "Грузия", "count": "80+" } },
+        { "type": "country", "settings": { "country_code": "am", "country_name": "Армения", "count": "40+" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

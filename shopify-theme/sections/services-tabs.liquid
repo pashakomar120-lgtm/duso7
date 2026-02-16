@@ -1,0 +1,225 @@
+{%- comment -%}
+  Services Tabs Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="services-section section" id="services" data-section-id="{{ section.id }}" data-section-type="services-tabs">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-badge">Наши услуги</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-subtitle">{{ section.settings.subheading }}</p>
+    </div>
+    
+    <div class="services-tabs" data-aos="fade-up">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'service' -%}
+          <button class="services-tab{% if forloop.first %} active{% endif %}" data-tab="service-{{ forloop.index }}" {{ block.shopify_attributes }}>
+            {{ block.settings.tab_title }}
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        <button class="services-tab active" data-tab="service-1">Shopify магазин</button>
+        <button class="services-tab" data-tab="service-2">Структура и дизайн</button>
+        <button class="services-tab" data-tab="service-3">Платёжные системы</button>
+        <button class="services-tab" data-tab="service-4">Оптимизация сайта</button>
+        <button class="services-tab" data-tab="service-5">Таргетированная реклама</button>
+        <button class="services-tab" data-tab="service-6">Доставка и отправка</button>
+      {%- endif -%}
+    </div>
+    
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'service' -%}
+        <div class="service-content{% if forloop.first %} active{% endif %}" data-content="service-{{ forloop.index }}" style="{% unless forloop.first %}display: none;{% endunless %}">
+          <div class="service-content__main">
+            <h3>{{ block.settings.title }}</h3>
+            <p class="service-content__price">от <span>{{ block.settings.price }}</span></p>
+            <p class="service-content__description">{{ block.settings.description }}</p>
+            
+            <div class="service-content__benefits">
+              <h4>Что вы получите:</h4>
+              <div class="service-content__benefits-list">
+                {%- assign benefits = block.settings.benefits | split: '|' -%}
+                {%- for benefit in benefits -%}
+                  <div class="service-content__benefit">
+                    <i class="fa-solid fa-check"></i>
+                    <span>{{ benefit }}</span>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+            
+            {%- if block.settings.bonus_title != blank -%}
+              <div class="service-content__bonus">
+                <h4>{{ block.settings.bonus_title }}</h4>
+                <p>{{ block.settings.bonus_description }}</p>
+                <small>Стоимость: {{ block.settings.bonus_value }}</small>
+              </div>
+            {%- endif -%}
+          </div>
+          
+          <div class="service-content__features">
+            <h4>Включено:</h4>
+            <div class="service-content__features-list">
+              {%- assign features = block.settings.features | split: '|' -%}
+              {%- for feature in features -%}
+                <div class="service-content__feature">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>{{ feature }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    
+    {%- if section.blocks.size == 0 -%}
+      <div class="service-content active" data-content="service-1">
+        <div class="service-content__main">
+          <h3>Создаём магазины на Shopify с нуля</h3>
+          <p class="service-content__price">от <span>$2,500</span></p>
+          <p class="service-content__description">Создаём профессиональные интернет-магазины на Shopify — ведущей e-commerce платформе в мире. От кастомного дизайна до полной настройки, мы запускаем магазины, готовые к продажам.</p>
+          
+          <div class="service-content__benefits">
+            <h4>Что вы получите:</h4>
+            <div class="service-content__benefits-list">
+              <div class="service-content__benefit"><i class="fa-solid fa-check"></i><span>Запуск за 2-4 недели</span></div>
+              <div class="service-content__benefit"><i class="fa-solid fa-check"></i><span>Готовность к масштабированию</span></div>
+              <div class="service-content__benefit"><i class="fa-solid fa-check"></i><span>Низкая стоимость владения</span></div>
+              <div class="service-content__benefit"><i class="fa-solid fa-check"></i><span>Интеграция с 6000+ приложений</span></div>
+              <div class="service-content__benefit"><i class="fa-solid fa-check"></i><span>Поддержка мультивалютности</span></div>
+            </div>
+          </div>
+          
+          <div class="service-content__bonus">
+            <h4>СУПЕР-ПОДАРОК</h4>
+            <p>10 топовых товаров для продажи — исследование ниши + поставщики БЕСПЛАТНО</p>
+            <small>Стоимость: $1,500</small>
+          </div>
+        </div>
+        
+        <div class="service-content__features">
+          <h4>Включено:</h4>
+          <div class="service-content__features-list">
+            <div class="service-content__feature"><i class="fa-solid fa-circle-check"></i><span>Разработка на Shopify/Shopify Plus</span></div>
+            <div class="service-content__feature"><i class="fa-solid fa-circle-check"></i><span>Кастомная тема или Premium шаблон</span></div>
+            <div class="service-content__feature"><i class="fa-solid fa-circle-check"></i><span>Настройка платежей и доставки</span></div>
+            <div class="service-content__feature"><i class="fa-solid fa-circle-check"></i><span>Интеграция с CRM и ERP</span></div>
+            <div class="service-content__feature"><i class="fa-solid fa-circle-check"></i><span>Мобильная оптимизация</span></div>
+            <div class="service-content__feature"><i class="fa-solid fa-circle-check"></i><span>SEO-настройка магазина</span></div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+    
+    <div class="text-center mt-xl">
+      <a href="{{ section.settings.all_services_link }}" class="btn btn-outline">
+        Все услуги и цены
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Services Tabs",
+  "tag": "section",
+  "class": "section-services",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Заголовок",
+      "default": "Мы создаём успешные магазины"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Подзаголовок",
+      "default": "Выберите услугу и узнайте, как мы можем помочь вашему бизнесу расти"
+    },
+    {
+      "type": "url",
+      "id": "all_services_link",
+      "label": "Ссылка 'Все услуги'",
+      "default": "/pages/services"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Услуга",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Название вкладки",
+          "default": "Shopify магазин"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Заголовок",
+          "default": "Создаём магазины на Shopify с нуля"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Цена",
+          "default": "$2,500"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Описание",
+          "default": "Создаём профессиональные интернет-магазины на Shopify — ведущей e-commerce платформе в мире."
+        },
+        {
+          "type": "textarea",
+          "id": "benefits",
+          "label": "Преимущества (разделитель |)",
+          "default": "Запуск за 2-4 недели|Готовность к масштабированию|Низкая стоимость владения|Интеграция с 6000+ приложений|Поддержка мультивалютности"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Включено (разделитель |)",
+          "default": "Разработка на Shopify/Shopify Plus|Кастомная тема или Premium шаблон|Настройка платежей и доставки|Интеграция с CRM и ERP|Мобильная оптимизация|SEO-настройка магазина"
+        },
+        {
+          "type": "text",
+          "id": "bonus_title",
+          "label": "Заголовок бонуса",
+          "default": "СУПЕР-ПОДАРОК"
+        },
+        {
+          "type": "textarea",
+          "id": "bonus_description",
+          "label": "Описание бонуса",
+          "default": "10 топовых товаров для продажи — исследование ниши + поставщики БЕСПЛАТНО"
+        },
+        {
+          "type": "text",
+          "id": "bonus_value",
+          "label": "Стоимость бонуса",
+          "default": "$1,500"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Services Tabs",
+      "blocks": [
+        { "type": "service", "settings": { "tab_title": "Shopify магазин", "title": "Создаём магазины на Shopify с нуля", "price": "$2,500" } },
+        { "type": "service", "settings": { "tab_title": "Структура и дизайн", "title": "Профессиональный дизайн магазина", "price": "$1,500" } },
+        { "type": "service", "settings": { "tab_title": "Платёжные системы", "title": "Интеграция платёжных систем", "price": "$500" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

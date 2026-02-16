@@ -1,0 +1,193 @@
+{%- comment -%}
+  Audience Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="audience-section section" data-section-id="{{ section.id }}" data-section-type="audience-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-badge">Наша аудитория</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-subtitle">{{ section.settings.subheading }}</p>
+    </div>
+    
+    <div class="audience-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'audience' -%}
+          <div class="audience-card" data-aos="fade-up" data-aos-delay="{{ forloop.index | times: 100 }}" {{ block.shopify_attributes }}>
+            <div class="audience-card__icon">
+              <i class="fa-solid fa-{{ block.settings.icon }}"></i>
+            </div>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.description }}</p>
+            <div class="audience-card__features">
+              {%- assign features = block.settings.features | split: '|' -%}
+              {%- for feature in features -%}
+                <div class="audience-card__feature">
+                  <i class="fa-solid fa-check"></i>
+                  <span>{{ feature }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        <div class="audience-card" data-aos="fade-up">
+          <div class="audience-card__icon"><i class="fa-solid fa-rocket"></i></div>
+          <h3>Стартапы</h3>
+          <p>Запускаете первый интернет-магазин? Поможем создать прочный фундамент для роста.</p>
+          <div class="audience-card__features">
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Быстрый запуск за 2-4 недели</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Минимальные начальные затраты</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Масштабируемая архитектура</span></div>
+          </div>
+        </div>
+        <div class="audience-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="audience-card__icon"><i class="fa-solid fa-building"></i></div>
+          <h3>Действующий бизнес</h3>
+          <p>Хотите перейти в онлайн или улучшить текущий магазин? Мы знаем как.</p>
+          <div class="audience-card__features">
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Миграция без потери данных</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Увеличение конверсии</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Автоматизация процессов</span></div>
+          </div>
+        </div>
+        <div class="audience-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="audience-card__icon"><i class="fa-solid fa-globe"></i></div>
+          <h3>Международные компании</h3>
+          <p>Выходите на рынки СНГ или за рубеж? Настроим мультирегиональные продажи.</p>
+          <div class="audience-card__features">
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Мультивалютность</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Локализация контента</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Международная доставка</span></div>
+          </div>
+        </div>
+        <div class="audience-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="audience-card__icon"><i class="fa-solid fa-tag"></i></div>
+          <h3>D2C бренды</h3>
+          <p>Продаёте напрямую потребителю? Создадим уникальный опыт для вашего бренда.</p>
+          <div class="audience-card__features">
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Брендинг и UX</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Подписочные модели</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Программы лояльности</span></div>
+          </div>
+        </div>
+        <div class="audience-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="audience-card__icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Быстрорастущие компании</h3>
+          <p>Растёте быстрее, чем справляетесь? Масштабируем инфраструктуру.</p>
+          <div class="audience-card__features">
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Shopify Plus</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Высокие нагрузки</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Enterprise интеграции</span></div>
+          </div>
+        </div>
+        <div class="audience-card" data-aos="fade-up" data-aos-delay="500">
+          <div class="audience-card__icon"><i class="fa-solid fa-store"></i></div>
+          <h3>Маркетплейсы</h3>
+          <p>Хотите создать свой маркетплейс? У нас есть решение.</p>
+          <div class="audience-card__features">
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Multi-vendor платформа</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Управление продавцами</span></div>
+            <div class="audience-card__feature"><i class="fa-solid fa-check"></i><span>Комиссионные системы</span></div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    
+    <div class="text-center mt-xl" data-aos="fade-up">
+      <p class="text-secondary mb-md">{{ section.settings.cta_text }}</p>
+      <a href="{{ section.settings.cta_link }}" class="btn btn-primary">
+        {{ section.settings.cta_button }}
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Audience Section",
+  "tag": "section",
+  "class": "section-audience",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Заголовок",
+      "default": "Кому мы подходим"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Подзаголовок",
+      "default": "Работаем с компаниями любого размера — от стартапов до enterprise. Главное — амбиции и готовность расти."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Текст перед кнопкой",
+      "default": "Не нашли себя? Напишите нам — найдём решение!"
+    },
+    {
+      "type": "text",
+      "id": "cta_button",
+      "label": "Текст кнопки",
+      "default": "Обсудить проект"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Ссылка кнопки",
+      "default": "#contact"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "audience",
+      "name": "Аудитория",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Иконка (FontAwesome)",
+          "default": "rocket"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Заголовок",
+          "default": "Стартапы"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Описание",
+          "default": "Запускаете первый интернет-магазин? Поможем создать прочный фундамент для роста."
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Фичи (разделитель |)",
+          "default": "Быстрый запуск за 2-4 недели|Минимальные начальные затраты|Масштабируемая архитектура"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Audience Section",
+      "blocks": [
+        { "type": "audience", "settings": { "icon": "rocket", "title": "Стартапы", "description": "Запускаете первый интернет-магазин? Поможем создать прочный фундамент для роста." } },
+        { "type": "audience", "settings": { "icon": "building", "title": "Действующий бизнес", "description": "Хотите перейти в онлайн или улучшить текущий магазин? Мы знаем как." } },
+        { "type": "audience", "settings": { "icon": "globe", "title": "Международные компании", "description": "Выходите на рынки СНГ или за рубеж? Настроим мультирегиональные продажи." } },
+        { "type": "audience", "settings": { "icon": "tag", "title": "D2C бренды", "description": "Продаёте напрямую потребителю? Создадим уникальный опыт для вашего бренда." } },
+        { "type": "audience", "settings": { "icon": "chart-line", "title": "Быстрорастущие компании", "description": "Растёте быстрее, чем справляетесь? Масштабируем инфраструктуру." } },
+        { "type": "audience", "settings": { "icon": "store", "title": "Маркетплейсы", "description": "Хотите создать свой маркетплейс? У нас есть решение." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
