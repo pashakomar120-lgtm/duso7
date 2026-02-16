@@ -1,0 +1,129 @@
+{%- comment -%}
+  Certifications Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="certifications-section section" data-section-id="{{ section.id }}" data-section-type="certifications-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-badge">Сертификация</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-subtitle">{{ section.settings.subheading }}</p>
+    </div>
+    
+    <div class="certifications-badges" data-aos="fade-up">
+      <div class="certification-badge">
+        <i class="fa-brands fa-shopify"></i>
+        <span>Shopify Plus Partner</span>
+      </div>
+      <div class="certification-badge">
+        <i class="fa-brands fa-google"></i>
+        <span>Google Partner</span>
+      </div>
+      <div class="certification-badge">
+        <i class="fa-brands fa-meta"></i>
+        <span>Meta Business Partner</span>
+      </div>
+      <div class="certification-badge">
+        <i class="fa-solid fa-envelope"></i>
+        <span>Klaviyo Partner</span>
+      </div>
+    </div>
+    
+    <div class="certifications-content" data-aos="fade-up">
+      <div class="certification-card">
+        <div class="certification-card__header">
+          <h3 class="certification-card__title">Shopify Эксперты</h3>
+          <span class="certification-card__rating">5.0</span>
+        </div>
+        <p class="certification-card__description">
+          Сертифицированные профессионалы с экспертизой в разработке, миграции и маркетинге Shopify магазинов.
+        </p>
+        <div class="certification-card__tags">
+          <span class="certification-card__tag">Shopify Plus Partner</span>
+          <span class="certification-card__tag">Certified Shopify Expert</span>
+          <span class="certification-card__tag">Shopify Scripts Developer</span>
+          <span class="certification-card__tag">Shopify Theme Expert</span>
+          <span class="certification-card__tag">Shopify App Developer</span>
+          <span class="certification-card__tag">Shopify Markets Expert</span>
+        </div>
+      </div>
+      
+      <div class="certification-card">
+        <div class="certification-card__header">
+          <h3 class="certification-card__title">Признание Clutch</h3>
+          <span class="certification-card__rating">Top B2B Company</span>
+        </div>
+        <p class="certification-card__description">
+          Признаны как ведущий поставщик услуг на Clutch и GoodFirms.
+        </p>
+        <div class="certification-card__tags">
+          <span class="certification-card__tag">Top E-commerce Agency 2024</span>
+          <span class="certification-card__tag">Top Web Developer 2024</span>
+          <span class="certification-card__tag">Top Shopify Company</span>
+          <span class="certification-card__tag">Top Digital Marketing Agency</span>
+          <span class="certification-card__tag">Top UX Design Company</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="certifications-stats" data-aos="fade-up">
+      <div class="certifications-stat">
+        <div class="certifications-stat__value" data-counter="6500" data-suffix="+">6500+</div>
+        <div class="certifications-stat__label">Проектов</div>
+      </div>
+      <div class="certifications-stat">
+        <div class="certifications-stat__value" data-counter="98" data-suffix="%">98%</div>
+        <div class="certifications-stat__label">Клиентов довольны</div>
+      </div>
+      <div class="certifications-stat">
+        <div class="certifications-stat__value" data-counter="10" data-suffix="+">10+</div>
+        <div class="certifications-stat__label">Лет опыта</div>
+      </div>
+      <div class="certifications-stat">
+        <div class="certifications-stat__value" data-counter="50" data-suffix="+">50+</div>
+        <div class="certifications-stat__label">Экспертов</div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-xl" data-aos="fade-up">
+      <a href="{{ section.settings.about_link }}" class="btn btn-outline">
+        Узнать больше о нас
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Certifications Section",
+  "tag": "section",
+  "class": "section-certifications",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Заголовок",
+      "default": "Награды & Партнёры"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Подзаголовок",
+      "default": "Официальные партнёры ведущих e-commerce платформ и сертифицированные эксперты с безупречной репутацией."
+    },
+    {
+      "type": "url",
+      "id": "about_link",
+      "label": "Ссылка 'О нас'",
+      "default": "/pages/about"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Certifications Section"
+    }
+  ]
+}
+{% endschema %}

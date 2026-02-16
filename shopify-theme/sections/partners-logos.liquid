@@ -1,0 +1,131 @@
+{%- comment -%}
+  Partners Logos Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="partners-section" data-section-id="{{ section.id }}" data-section-type="partners-logos">
+  <div class="container">
+    <h2 class="text-center mb-xl" data-aos="fade-up">{{ section.settings.heading }}</h2>
+    
+    <div class="partners-logos" data-aos="fade-up">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'partner' -%}
+          <div class="partner-logo" {{ block.shopify_attributes }}>
+            <i class="fa-{{ block.settings.icon_style }} fa-{{ block.settings.icon }}"></i>
+            <span>{{ block.settings.name }}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        <div class="partner-logo">
+          <i class="fa-brands fa-shopify"></i>
+          <span>Shopify Plus Partner</span>
+        </div>
+        <div class="partner-logo">
+          <i class="fa-brands fa-google"></i>
+          <span>Google Partner</span>
+        </div>
+        <div class="partner-logo">
+          <i class="fa-brands fa-meta"></i>
+          <span>Meta Business Partner</span>
+        </div>
+        <div class="partner-logo">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Klaviyo Partner</span>
+        </div>
+      {%- endif -%}
+    </div>
+    
+    <div class="partners-ratings mt-xl" data-aos="fade-up">
+      <div class="flex justify-center gap-xl flex-wrap">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'rating' -%}
+            <div class="text-center" {{ block.shopify_attributes }}>
+              <div class="text-primary font-bold text-lg">{{ block.settings.platform }}</div>
+              <div class="text-secondary text-sm">{{ block.settings.description }}</div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Partners Logos",
+  "tag": "section",
+  "class": "section-partners",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Заголовок",
+      "default": "Гордый E-commerce Партнёр, поддерживающий глобальный бизнес"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "partner",
+      "name": "Партнёр",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Иконка (FontAwesome)",
+          "default": "shopify"
+        },
+        {
+          "type": "select",
+          "id": "icon_style",
+          "label": "Стиль иконки",
+          "options": [
+            { "value": "solid", "label": "Solid" },
+            { "value": "brands", "label": "Brands" }
+          ],
+          "default": "brands"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Название",
+          "default": "Shopify Plus Partner"
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "Рейтинг",
+      "settings": [
+        {
+          "type": "text",
+          "id": "platform",
+          "label": "Платформа",
+          "default": "Shopify"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Описание",
+          "default": "Наивысший рейтинг 5/5 звёзд"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Partners Logos",
+      "blocks": [
+        { "type": "partner", "settings": { "icon": "shopify", "icon_style": "brands", "name": "Shopify Plus Partner" } },
+        { "type": "partner", "settings": { "icon": "google", "icon_style": "brands", "name": "Google Partner" } },
+        { "type": "partner", "settings": { "icon": "meta", "icon_style": "brands", "name": "Meta Business Partner" } },
+        { "type": "partner", "settings": { "icon": "envelope", "icon_style": "solid", "name": "Klaviyo Partner" } },
+        { "type": "rating", "settings": { "platform": "Shopify", "description": "Наивысший рейтинг 5/5 звёзд" } },
+        { "type": "rating", "settings": { "platform": "Clutch", "description": "Топ-рейтинг с 325+ отзывами" } },
+        { "type": "rating", "settings": { "platform": "GoodFirms", "description": "Идеальная оценка 5.0" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

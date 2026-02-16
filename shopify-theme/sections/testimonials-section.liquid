@@ -1,0 +1,130 @@
+{%- comment -%}
+  Testimonials Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="testimonials-section section" data-section-id="{{ section.id }}" data-section-type="testimonials-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-badge">Отзывы</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+    </div>
+    
+    <div class="testimonials-slider" data-aos="fade-up">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'testimonial' -%}
+          <div class="testimonial-card{% if forloop.first %} active{% endif %}" {{ block.shopify_attributes }}>
+            <p class="testimonial-card__quote">"{{ block.settings.quote }}"</p>
+            <div class="testimonial-card__author">
+              {%- if block.settings.avatar != blank -%}
+                <img 
+                  src="{{ block.settings.avatar | image_url: width: 112 }}" 
+                  alt="{{ block.settings.name }}"
+                  class="testimonial-card__avatar"
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" 
+                  alt="{{ block.settings.name }}"
+                  class="testimonial-card__avatar"
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                >
+              {%- endif -%}
+              <div class="testimonial-card__info">
+                <h4>{{ block.settings.name }}</h4>
+                <p>{{ block.settings.position }}, {{ block.settings.company }}</p>
+                <small class="text-primary">{{ block.settings.website }}</small>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        <div class="testimonial-card active">
+          <p class="testimonial-card__quote">"Их управление проектами было выдающимся. Каждый этап работы был прозрачным, а результат превзошёл наши ожидания. Продажи выросли на 200% за первый квартал!"</p>
+          <div class="testimonial-card__author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Алексей Иванов" class="testimonial-card__avatar">
+            <div class="testimonial-card__info">
+              <h4>Алексей Иванов</h4>
+              <p>CEO, TechStore Russia</p>
+              <small class="text-primary">techstore.ru</small>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials Section",
+  "tag": "section",
+  "class": "section-testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Заголовок",
+      "default": "Что говорят наши клиенты"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Отзыв",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Цитата",
+          "default": "Их управление проектами было выдающимся. Каждый этап работы был прозрачным, а результат превзошёл наши ожидания. Продажи выросли на 200% за первый квартал!"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Фото"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Имя",
+          "default": "Алексей Иванов"
+        },
+        {
+          "type": "text",
+          "id": "position",
+          "label": "Должность",
+          "default": "CEO"
+        },
+        {
+          "type": "text",
+          "id": "company",
+          "label": "Компания",
+          "default": "TechStore Russia"
+        },
+        {
+          "type": "text",
+          "id": "website",
+          "label": "Веб-сайт",
+          "default": "techstore.ru"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Section",
+      "blocks": [
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

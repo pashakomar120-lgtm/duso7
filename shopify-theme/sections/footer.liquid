@@ -1,0 +1,210 @@
+{%- comment -%}
+  Footer Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<footer class="footer" data-section-id="{{ section.id }}" data-section-type="footer">
+  <div class="container">
+    <div class="footer__content">
+      <div class="footer__brand">
+        <a href="{{ routes.root_url }}" class="header__logo">
+          {%- if settings.logo != blank -%}
+            <img 
+              src="{{ settings.logo | image_url: width: settings.logo_width }}" 
+              alt="{{ shop.name }}"
+              width="{{ settings.logo_width }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            <span class="header__logo-text">duso_<span>ecom</span></span>
+          {%- endif -%}
+        </a>
+        <p>{{ section.settings.description }}</p>
+        
+        <div class="footer__social">
+          {%- if settings.social_telegram != blank -%}
+            <a href="{{ settings.social_telegram }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="Telegram">
+              <i class="fa-brands fa-telegram"></i>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_instagram != blank -%}
+            <a href="{{ settings.social_instagram }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_facebook != blank -%}
+            <a href="{{ settings.social_facebook }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="fa-brands fa-facebook"></i>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_youtube != blank -%}
+            <a href="{{ settings.social_youtube }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="YouTube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_whatsapp != blank -%}
+            <a href="https://wa.me/{{ settings.social_whatsapp | remove: '+' | remove: ' ' | remove: '-' }}" class="footer__social-link" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+      
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'menu' -%}
+          <div class="footer__column" {{ block.shopify_attributes }}>
+            <h4>{{ block.settings.title }}</h4>
+            <ul class="footer__links">
+              {%- for link in linklists[block.settings.menu].links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+              
+              {%- if linklists[block.settings.menu].links.size == 0 -%}
+                {%- assign default_links = block.settings.default_links | split: '|' -%}
+                {%- for link in default_links -%}
+                  <li><a href="#">{{ link }}</a></li>
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        <div class="footer__column">
+          <h4>Услуги</h4>
+          <ul class="footer__links">
+            <li><a href="#">Shopify магазины</a></li>
+            <li><a href="#">Дизайн и UX</a></li>
+            <li><a href="#">Миграция</a></li>
+            <li><a href="#">Маркетинг</a></li>
+            <li><a href="#">Поддержка</a></li>
+          </ul>
+        </div>
+        <div class="footer__column">
+          <h4>Компания</h4>
+          <ul class="footer__links">
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Команда</a></li>
+            <li><a href="#">Карьера</a></li>
+            <li><a href="#">Блог</a></li>
+            <li><a href="#">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__column">
+          <h4>Ресурсы</h4>
+          <ul class="footer__links">
+            <li><a href="#">Кейсы</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Документация</a></li>
+            <li><a href="#">Партнёрам</a></li>
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+    
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.copyright_text }}
+      </p>
+      <div class="footer__legal">
+        <a href="{{ section.settings.privacy_link }}">{{ section.settings.privacy_text }}</a>
+        <a href="{{ section.settings.terms_link }}">{{ section.settings.terms_text }}</a>
+      </div>
+    </div>
+  </div>
+  
+  {%- if settings.show_ai_badge -%}
+    <div class="ai-badge">
+      <div class="ai-badge__icon">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+      <span class="ai-badge__text">{{ settings.ai_badge_text }}</span>
+      <span class="ai-badge__years">
+        <i class="fa-solid fa-star"></i>
+        {{ settings.ai_badge_years }}
+      </span>
+    </div>
+  {%- endif -%}
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "section",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Описание",
+      "default": "#1 E-commerce агентство по СНГ. Создаём Shopify магазины, которые продают."
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Текст копирайта",
+      "default": "Все права защищены."
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "label": "Текст 'Политика конфиденциальности'",
+      "default": "Политика конфиденциальности"
+    },
+    {
+      "type": "url",
+      "id": "privacy_link",
+      "label": "Ссылка 'Политика конфиденциальности'",
+      "default": "/policies/privacy-policy"
+    },
+    {
+      "type": "text",
+      "id": "terms_text",
+      "label": "Текст 'Условия использования'",
+      "default": "Условия использования"
+    },
+    {
+      "type": "url",
+      "id": "terms_link",
+      "label": "Ссылка 'Условия использования'",
+      "default": "/policies/terms-of-service"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Меню",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Заголовок",
+          "default": "Услуги"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Меню"
+        },
+        {
+          "type": "textarea",
+          "id": "default_links",
+          "label": "Ссылки по умолчанию (разделитель |)",
+          "default": "Shopify магазины|Дизайн и UX|Миграция|Маркетинг|Поддержка"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        { "type": "menu", "settings": { "title": "Услуги", "default_links": "Shopify магазины|Дизайн и UX|Миграция|Маркетинг|Поддержка" } },
+        { "type": "menu", "settings": { "title": "Компания", "default_links": "О нас|Команда|Карьера|Блог|Контакты" } },
+        { "type": "menu", "settings": { "title": "Ресурсы", "default_links": "Кейсы|FAQ|Документация|Партнёрам" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

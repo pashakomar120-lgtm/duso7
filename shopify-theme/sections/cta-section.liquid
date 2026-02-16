@@ -1,0 +1,139 @@
+{%- comment -%}
+  CTA Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="cta-section section" id="contact" data-section-id="{{ section.id }}" data-section-type="cta-section">
+  <div class="container">
+    <div class="cta-content" data-aos="fade-up">
+      <span class="cta-content__badge">{{ section.settings.subheading }}</span>
+      <h2 class="cta-content__title">{{ section.settings.heading }}</h2>
+      <p class="cta-content__tagline">{{ section.settings.tagline }}</p>
+      <p class="cta-content__features">{{ section.settings.features }}</p>
+      
+      <div class="cta-content__buttons">
+        <a href="{{ section.settings.button_primary_link }}" class="btn btn-primary btn-lg">
+          {{ section.settings.button_primary_text }}
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="{{ section.settings.button_secondary_link }}" class="btn btn-secondary btn-lg">
+          {{ section.settings.button_secondary_text }}
+        </a>
+      </div>
+      
+      <div class="cta-stats">
+        <div class="cta-stat">
+          <div class="cta-stat__value">{{ section.settings.stat_1_value }}</div>
+          <div class="cta-stat__label">{{ section.settings.stat_1_label }}</div>
+        </div>
+        <div class="cta-stat">
+          <div class="cta-stat__value">{{ section.settings.stat_2_value }}</div>
+          <div class="cta-stat__label">{{ section.settings.stat_2_label }}</div>
+        </div>
+        <div class="cta-stat">
+          <div class="cta-stat__value">{{ section.settings.stat_3_value }}</div>
+          <div class="cta-stat__label">{{ section.settings.stat_3_label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA Section",
+  "tag": "section",
+  "class": "section-cta",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Надзаголовок",
+      "default": "Готовы к росту?"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Заголовок",
+      "default": "Не довольствуйтесь вторым лучшим"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Тэглайн",
+      "default": "Когда duso_ecom рядом"
+    },
+    {
+      "type": "text",
+      "id": "features",
+      "label": "Фичи",
+      "default": "Бесплатная консультация • Индивидуальный подход • Гарантия результата"
+    },
+    {
+      "type": "text",
+      "id": "button_primary_text",
+      "label": "Текст основной кнопки",
+      "default": "Обсудить проект"
+    },
+    {
+      "type": "url",
+      "id": "button_primary_link",
+      "label": "Ссылка основной кнопки",
+      "default": "#contact-form"
+    },
+    {
+      "type": "text",
+      "id": "button_secondary_text",
+      "label": "Текст второй кнопки",
+      "default": "Смотреть работы"
+    },
+    {
+      "type": "url",
+      "id": "button_secondary_link",
+      "label": "Ссылка второй кнопки",
+      "default": "#portfolio"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Статистика 1 значение",
+      "default": "6500+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Статистика 1 подпись",
+      "default": "Магазинов"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Статистика 2 значение",
+      "default": "98%"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Статистика 2 подпись",
+      "default": "Довольны"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Статистика 3 значение",
+      "default": "24/7"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Статистика 3 подпись",
+      "default": "Поддержка"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Section"
+    }
+  ]
+}
+{% endschema %}

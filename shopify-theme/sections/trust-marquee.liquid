@@ -1,0 +1,146 @@
+{%- comment -%}
+  Trust Marquee Section
+  Shopify Online Store 2.0
+{%- endcomment -%}
+
+<section class="trust-marquee" data-section-id="{{ section.id }}" data-section-type="trust-marquee">
+  <div class="container">
+    <h2 class="text-center mb-xl" data-aos="fade-up">{{ section.settings.heading }}</h2>
+  </div>
+  
+  <div class="trust-marquee__track">
+    <div class="trust-marquee__content">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'brand' -%}
+          <div class="trust-logo" {{ block.shopify_attributes }}>
+            <div class="trust-logo__icon">{{ block.settings.initial }}</div>
+            <span class="trust-logo__name">{{ block.settings.name }}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        {%- assign default_brands = "T,TechBrand|S,ShopMax|E,E-Store|D,DigiMart|C,CloudShop|N,NetCommerce" | split: '|' -%}
+        {%- for brand in default_brands -%}
+          {%- assign parts = brand | split: ',' -%}
+          <div class="trust-logo">
+            <div class="trust-logo__icon">{{ parts[0] }}</div>
+            <span class="trust-logo__name">{{ parts[1] }}</span>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <div class="trust-marquee__content" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'brand' -%}
+          <div class="trust-logo">
+            <div class="trust-logo__icon">{{ block.settings.initial }}</div>
+            <span class="trust-logo__name">{{ block.settings.name }}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        {%- for brand in default_brands -%}
+          {%- assign parts = brand | split: ',' -%}
+          <div class="trust-logo">
+            <div class="trust-logo__icon">{{ parts[0] }}</div>
+            <span class="trust-logo__name">{{ parts[1] }}</span>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+  
+  <div class="trust-marquee__track trust-marquee__track--reverse">
+    <div class="trust-marquee__content">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'brand' -%}
+          <div class="trust-logo">
+            <div class="trust-logo__icon">{{ block.settings.initial }}</div>
+            <span class="trust-logo__name">{{ block.settings.name }}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        {%- for brand in default_brands reversed -%}
+          {%- assign parts = brand | split: ',' -%}
+          <div class="trust-logo">
+            <div class="trust-logo__icon">{{ parts[0] }}</div>
+            <span class="trust-logo__name">{{ parts[1] }}</span>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <div class="trust-marquee__content" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'brand' -%}
+          <div class="trust-logo">
+            <div class="trust-logo__icon">{{ block.settings.initial }}</div>
+            <span class="trust-logo__name">{{ block.settings.name }}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+      
+      {%- if section.blocks.size == 0 -%}
+        {%- for brand in default_brands reversed -%}
+          {%- assign parts = brand | split: ',' -%}
+          <div class="trust-logo">
+            <div class="trust-logo__icon">{{ parts[0] }}</div>
+            <span class="trust-logo__name">{{ parts[1] }}</span>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust Marquee",
+  "tag": "section",
+  "class": "section-trust-marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Заголовок",
+      "default": "Нам доверяют мечтатели, деятели и лидеры"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Бренд",
+      "settings": [
+        {
+          "type": "text",
+          "id": "initial",
+          "label": "Инициал",
+          "default": "T"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Название",
+          "default": "TechBrand"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Marquee",
+      "blocks": [
+        { "type": "brand", "settings": { "initial": "T", "name": "TechBrand" } },
+        { "type": "brand", "settings": { "initial": "S", "name": "ShopMax" } },
+        { "type": "brand", "settings": { "initial": "E", "name": "E-Store" } },
+        { "type": "brand", "settings": { "initial": "D", "name": "DigiMart" } },
+        { "type": "brand", "settings": { "initial": "C", "name": "CloudShop" } },
+        { "type": "brand", "settings": { "initial": "N", "name": "NetCommerce" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
