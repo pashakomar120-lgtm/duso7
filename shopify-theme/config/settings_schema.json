@@ -1,0 +1,34 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Duso Ecom Theme",
+    "theme_version": "1.0.0",
+    "theme_author": "Duso Ecom",
+    "theme_documentation_url": "https://duso-ecom.com",
+    "theme_support_url": "https://duso-ecom.com/support"
+  },
+  {
+    "name": "Настройки темы",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Логотип"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Логотип"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 50,
+        "max": 250,
+        "step": 10,
+        "default": 150,
+        "unit": "px",
+        "label": "Ширина логотипа"
+      }
+    ]
+  }
+]
