@@ -1,0 +1,65 @@
+<section class="trust-section">
+  <div class="container">
+    <h2 class="text-center">Нам доверяют мечтатели, деятели и лидеры</h2>
+  </div>
+  
+  <div class="trust-marquee">
+    <div class="trust-marquee__track">
+      {% assign brands = "T,TechBrand|S,ShopMax|E,E-Store|D,DigiMart|C,CloudShop|N,NetCommerce" | split: "|" %}
+      {% for brand in brands %}
+        {% assign parts = brand | split: "," %}
+        <div class="trust-logo">
+          <div class="trust-logo__icon">{{ parts[0] }}</div>
+          <span>{{ parts[1] }}</span>
+        </div>
+      {% endfor %}
+      {% for brand in brands %}
+        {% assign parts = brand | split: "," %}
+        <div class="trust-logo">
+          <div class="trust-logo__icon">{{ parts[0] }}</div>
+          <span>{{ parts[1] }}</span>
+        </div>
+      {% endfor %}
+      {% for brand in brands %}
+        {% assign parts = brand | split: "," %}
+        <div class="trust-logo">
+          <div class="trust-logo__icon">{{ parts[0] }}</div>
+          <span>{{ parts[1] }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  
+  <div class="trust-marquee trust-marquee--reverse">
+    <div class="trust-marquee__track trust-marquee__track--reverse">
+      {% for brand in brands %}
+        {% assign parts = brand | split: "," %}
+        <div class="trust-logo">
+          <div class="trust-logo__icon">{{ parts[0] }}</div>
+          <span>{{ parts[1] }}</span>
+        </div>
+      {% endfor %}
+      {% for brand in brands %}
+        {% assign parts = brand | split: "," %}
+        <div class="trust-logo">
+          <div class="trust-logo__icon">{{ parts[0] }}</div>
+          <span>{{ parts[1] }}</span>
+        </div>
+      {% endfor %}
+      {% for brand in brands %}
+        {% assign parts = brand | split: "," %}
+        <div class="trust-logo">
+          <div class="trust-logo__icon">{{ parts[0] }}</div>
+          <span>{{ parts[1] }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust Section",
+  "settings": []
+}
+{% endschema %}
