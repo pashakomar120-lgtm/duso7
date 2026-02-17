@@ -1,0 +1,71 @@
+<section class="clients-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">6500+ успешных проектов</span>
+      <h2>Наши клиенты по всему СНГ</h2>
+      <p>Магазины из 8 стран доверяют нам свой e-commerce</p>
+    </div>
+    
+    <div class="clients-carousel">
+      <div class="clients-carousel__track">
+        {% assign clients = "TS,TechStore,techstore.ru,ru|FH,FashionHub,fashionhub.ru,ru|EW,ElectroWorld,electroworld.ru,ru|BP,BeautyPro,beautypro.ru,ru|SM,SportMax,sportmax.ru,ru|HS,HomeStyle,homestyle.ru,ru|GW,GadgetWorld,gadgetworld.ru,ru|FM,FoodMarket,foodmarket.ru,ru|MS,MegaStore,megastore.ru,ru|TR,TrendyRu,trendyru.ru,ru|SS,SpeedShop,speedshop.ru,ru|BC,BoxClub,boxclub.ru,ru|FC,FastCommerce,fastcommerce.ru,ru|GS,GlobalShop,globalshop.ru,ru|SA,ShoesAR,shoesar.ru,ru|DM,DropMaster,dropmaster.ru,ru|FU,FashionUA,fashionua.com.ua,ua|TK,TechnoKyiv,technokyiv.ua,ua|BU,BeautyUA,beautyua.com.ua,ua|SU,SportUA,sportua.com.ua,ua" | split: "|" %}
+        {% for client in clients %}
+          {% assign parts = client | split: "," %}
+          <div class="client-card">
+            <div class="client-card__avatar">{{ parts[0] }}</div>
+            <div class="client-card__info">
+              <div class="client-card__name">{{ parts[1] }}</div>
+              <div class="client-card__domain">{{ parts[2] }}</div>
+            </div>
+            <img src="https://flagcdn.com/w40/{{ parts[3] }}.png" alt="Flag" class="client-card__flag">
+          </div>
+        {% endfor %}
+        {% for client in clients %}
+          {% assign parts = client | split: "," %}
+          <div class="client-card">
+            <div class="client-card__avatar">{{ parts[0] }}</div>
+            <div class="client-card__info">
+              <div class="client-card__name">{{ parts[1] }}</div>
+              <div class="client-card__domain">{{ parts[2] }}</div>
+            </div>
+            <img src="https://flagcdn.com/w40/{{ parts[3] }}.png" alt="Flag" class="client-card__flag">
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    
+    <div class="clients-carousel clients-carousel--reverse">
+      <div class="clients-carousel__track clients-carousel__track--reverse">
+        {% for client in clients %}
+          {% assign parts = client | split: "," %}
+          <div class="client-card">
+            <div class="client-card__avatar">{{ parts[0] }}</div>
+            <div class="client-card__info">
+              <div class="client-card__name">{{ parts[1] }}</div>
+              <div class="client-card__domain">{{ parts[2] }}</div>
+            </div>
+            <img src="https://flagcdn.com/w40/{{ parts[3] }}.png" alt="Flag" class="client-card__flag">
+          </div>
+        {% endfor %}
+        {% for client in clients %}
+          {% assign parts = client | split: "," %}
+          <div class="client-card">
+            <div class="client-card__avatar">{{ parts[0] }}</div>
+            <div class="client-card__info">
+              <div class="client-card__name">{{ parts[1] }}</div>
+              <div class="client-card__domain">{{ parts[2] }}</div>
+            </div>
+            <img src="https://flagcdn.com/w40/{{ parts[3] }}.png" alt="Flag" class="client-card__flag">
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Clients Section",
+  "settings": []
+}
+{% endschema %}
