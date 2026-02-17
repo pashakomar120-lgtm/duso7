@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html class="no-js" lang="{{ request.locale.iso_code | default: 'ru' }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0">
+  <meta name="theme-color" content="#FF6B35">
+  
+  <title>
+    {{ page_title | default: 'duso_ecom - #1 E-commerce агентство по СНГ' }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+  
+  <meta name="description" content="{{ page_description | default: 'Создаём Shopify магазины, которые продают по всему СНГ. От идеи до запуска за 2-4 недели. Сертифицированный Shopify Partner с опытом 6500+ успешных проектов.' }}">
+  
+  <link rel="canonical" href="{{ canonical_url }}">
+  
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  
+  {{ content_for_header }}
+  
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</head>
+
+<body class="template-{{ template.name | handle }}">
+  <a class="skip-link visually-hidden" href="#MainContent">Перейти к содержимому</a>
+  
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+  
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+  
+  {% section 'footer' %}
+  
+  <div class="ai-badge">
+    <div class="ai-badge__icon"><i class="fa-solid fa-robot"></i></div>
+    <span class="ai-badge__text">AI Эксперт</span>
+    <span class="ai-badge__years"><i class="fa-solid fa-star"></i> 20 лет</span>
+  </div>
+  
+  {{ 'theme.js' | asset_url | script_tag }}
+</body>
+</html>

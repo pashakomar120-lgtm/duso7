@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "hero": { "type": "hero-section", "settings": {} },
+    "marquee": { "type": "marquee-section", "settings": {} },
+    "clients": { "type": "clients-section", "settings": {} },
+    "countries-stats": { "type": "countries-stats", "settings": {} },
+    "services": { "type": "services-section", "settings": {} },
+    "audience": { "type": "audience-section", "settings": {} },
+    "process": { "type": "process-section", "settings": {} },
+    "geography": { "type": "geography-section", "settings": {} },
+    "partners": { "type": "partners-section", "settings": {} },
+    "testimonials": { "type": "testimonials-section", "settings": {} },
+    "trust": { "type": "trust-section", "settings": {} },
+    "achievements": { "type": "achievements-section", "settings": {} },
+    "portfolio": { "type": "portfolio-section", "settings": {} },
+    "certifications": { "type": "certifications-section", "settings": {} },
+    "cta": { "type": "cta-section", "settings": {} }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "clients",
+    "countries-stats",
+    "services",
+    "audience",
+    "process",
+    "geography",
+    "partners",
+    "testimonials",
+    "trust",
+    "achievements",
+    "portfolio",
+    "certifications",
+    "cta"
+  ]
+}
